@@ -364,6 +364,10 @@ btnSortear.addEventListener('click', () => {
   setTimeout(nextTick, 45);
 });
 
+document.getElementById('ticketClose').addEventListener('click', () => {
+  ticketEl.classList.remove('show');
+});
+
 function showResult(winner){
   document.getElementById('tNome').textContent = winner.nome;
   document.getElementById('tCpf').textContent = maskCpf(winner.cpf);
