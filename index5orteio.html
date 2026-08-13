@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorteio de Clientes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<link rel="stylesheet" href="sorteio.css">
+
+</head>
+
+<body>
+
+<div class="idle-screen" id="idleScreen">
+  <div class="idle-content">
+    <img class="idle-logo" src="idle-screen.png" alt="AgiMoto Cred">
+    <div class="idle-hint">Mova o mouse para começar o sorteio</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <header>
+    
+    <div class="brand">
+      <div class="mark"><img src="data:image/png;base64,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" alt="Logo"></div>
+      <div>
+        <h1>Sorteio de <span>Clientes</span></h1>
+        <div class="sub"></div>
+      </div>
+    </div> 
+  <div class="actions">
+  <button class="btn-theme" id="btnTheme">Modo Claro</button>
+  <button class="btn-live" id="btnLive">Modo Live</button>
+  <button class="btn-tempo" id="btnTempo">Tempo</button>
+  <div class="status"><b>BOA SORTE!</b></div>
+</div>
+
+<div class="tempo-display" id="tempoDisplay" style="display:none;">
+  <div class="tempo-time" id="tempoTime">00:00:00</div>
+  <div class="tempo-date" id="tempoDate">01/01/2000</div>
+</div>
+
+  </header>
+
+  <div class="console">
+    <div class="console-panel console-controls">
+      <div class="console-section">
+        <h2>Planilhas</h2>
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Anexar planilhas xlsx">
+          <strong>Clique ou arraste as planilhas</strong>
+          .xlsx · até 20 arquivos
+        </div>
+        <input type="file" id="fileInput" accept=".xlsx" multiple>
+        <div class="filecount" id="filecount">Nenhuma planilha carregada</div>
+        <div class="selectrow" id="selectRow" style="display:none;">
+          <button class="miniLink" id="selectAll">Marcar todas</button>
+          <button class="miniLink" id="selectNone">Desmarcar todas</button>
+        </div>
+        <ul class="filelist" id="filelist"></ul>
+        <button class="clearall" id="clearAll">Remover todas as planilhas</button>
+      </div>
+
+      <div class="console-tear"></div>
+
+      <div class="console-section">
+        <h2>Regras do sorteio</h2>
+        <div class="toggles">
+          <div class="toggle-row">
+            <span>Ignorar CPFs duplicados<br><small>Mesmo CPF em mais de uma planilha conta como 1 chance</small></span>
+            <label class="switch"><input type="checkbox" id="dedupe" checked><span class="slider"></span></label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="console-divider"><span class="notch notch-top"></span><span class="notch notch-bottom"></span></div>
+
+    <div class="console-panel console-stage">
+      <div id="poolWrap" style="display:none; width:100%; flex-direction:column; align-items:center;">
+        <div class="pool-count">Elegíveis no grupo: <b id="poolCount">0</b></div>
+        <div class="drum">
+          <div class="drum-ring"></div>
+          <div class="flap-outer">
+            <div class="flap-board" id="flapBoard"></div>
+          </div>
+        </div>
+        <button class="btn-sortear" id="btnSortear">Sortear cliente</button>
+        <div class="ticket" id="ticket">
+          <div class="stamp">Sorteado</div>
+          <div class="nome" id="tNome">—</div>
+          <div class="cpf" id="tCpf">—</div>
+          <div class="meta">
+            <span>Arquivo: <b id="tArquivo">—</b></span>
+            <span>Linha: <b id="tLinha">—</b></span>
+          </div>
+        </div>
+      </div>
+      <div class="empty-msg" id="emptyMsg">
+        Anexe pelo menos uma planilha para começar.<br>
+        Só entram no sorteio os clientes "brancos": sem acordo, com menos de 20 diárias, sem atraso registrado e sem observação de "multa em atraso" ou "não emprestar".
+      </div>
+    </div>
+  </div>
+
+  <div class="ticket-roll">
+    <div class="ticket-roll-head">
+      <h2>Histórico de sorteios</h2>
+      <button id="clearHist">Limpar</button>
+    </div>
+    <ul class="hist-list" id="histList">
+      <li class="hist-empty">Nenhum sorteio realizado ainda.</li>
+    </ul>
+  </div>
+</div>
+
+ <script src="script.js"></script>
+<script>
+(function(){
+  var btnTempo = document.getElementById('btnTempo');
+  var tempoDisplay = document.getElementById('tempoDisplay');
+  var tempoTime = document.getElementById('tempoTime');
+  var tempoDate = document.getElementById('tempoDate');
+  var intervalId = null;
+
+  function pad(n){ return n < 10 ? '0'+n : n; }
+
+  function updateClock(){
+    var now = new Date();
+    tempoTime.textContent = pad(now.getHours())+':'+pad(now.getMinutes())+':'+pad(now.getSeconds());
+    tempoDate.textContent = pad(now.getDate())+'/'+pad(now.getMonth()+1)+'/'+now.getFullYear();
+  }
+
+  btnTempo.addEventListener('click', function(){
+    if(tempoDisplay.style.display === 'none' || tempoDisplay.style.display === ''){
+      tempoDisplay.style.display = 'flex';
+      updateClock();
+      intervalId = setInterval(updateClock, 1000);
+      btnTempo.classList.add('active');
+    } else {
+      tempoDisplay.style.display = 'none';
+      clearInterval(intervalId);
+      intervalId = null;
+      btnTempo.classList.remove('active');
+    }
+  });
+})();
+</script>
+</body>
+</html>
